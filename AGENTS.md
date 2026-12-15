@@ -5,8 +5,8 @@ toggles it on or off by editing Claude Code's own config files. Almost every tas
 getting those file edits exactly right.
 
 pnpm 11, pinned in `packageManager`. Verify with `pnpm typecheck && pnpm lint && pnpm test` - all
-green at HEAD, 198 tests. `.npmrc` sets `minimum-release-age=4320` and dependencies are pinned exact,
-so a just-published version refuses to install; that is not a registry outage.
+green at HEAD, 198 tests. `pnpm-workspace.yaml` sets `minimumReleaseAge: 4320` and dependencies are
+pinned exact, so a just-published version refuses to install; that is not a registry outage.
 
 `docs/` is the published GitHub Pages site, not developer documentation. Do not put notes there.
 
