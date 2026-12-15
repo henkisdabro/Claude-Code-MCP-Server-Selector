@@ -10,6 +10,7 @@ allowed-tools:
   - Glob
   - Grep
   - Bash(npm:*)
+  - Bash(pnpm:*)
   - Bash(git:*)
   - Bash(gh:*)
   - Bash(node:*)
@@ -80,12 +81,12 @@ echo "docs/index:   $(grep -oP '"softwareVersion": "[^"]+"' docs/index.html | gr
 
 ALL of these MUST be updated to the same version:
 
-| File | Line | Pattern |
-|------|------|---------|
-| `package.json` | 3 | `"version": "X.Y.Z"` |
-| `src/cli/index.ts` | 18 | `const VERSION = 'X.Y.Z';` |
-| `README.md` | 12 | `> **vX.Y.Z**:` |
-| `docs/index.html` | 45 | `"softwareVersion": "X.Y.Z"` |
+| File | Pattern |
+|------|---------|
+| `package.json` | `"version": "X.Y.Z"` |
+| `src/cli/index.ts` | `const VERSION = 'X.Y.Z';` |
+| `README.md` | `> **vX.Y.Z**:` |
+| `docs/index.html` | `"softwareVersion": "X.Y.Z"` |
 
 ## Complete Workflow
 
@@ -102,17 +103,20 @@ Or accept explicit version like "2.1.0".
 
 Update each file with the new version (see Version Locations table).
 
-### Step 3: Update package-lock.json
+### Step 3: Check the Lock File
+
+`pnpm-lock.yaml` does not record the package's own version, so the bump leaves it unchanged. This is the
+install CI runs; it fails if the lock file is out of step with `package.json`.
 
 ```bash
-npm install --package-lock-only
+pnpm install --frozen-lockfile
 ```
 
 ### Step 4: Build and Test
 
 ```bash
-npm run build
-npm test
+pnpm build
+pnpm test
 ```
 
 Verify CLI version:
@@ -123,7 +127,7 @@ node dist/cli.js --version
 ### Step 5: Commit Version Changes
 
 ```bash
-git add package.json package-lock.json src/cli/index.ts README.md docs/index.html
+git add package.json src/cli/index.ts README.md docs/index.html
 git commit -m "chore: release vX.Y.Z"
 ```
 

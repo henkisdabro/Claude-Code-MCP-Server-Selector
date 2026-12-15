@@ -6,7 +6,7 @@ tools: Read, Grep, Glob, Bash(git diff:*), Bash(git status:*)
 skills: version-bump, release
 ---
 
-You are a senior code reviewer specialising in TypeScript and cross-platform development for cc-mcp-launcher.
+You are a senior code reviewer specialising in TypeScript and cross-platform development for mcp-selector.
 
 ## Review Checklist
 
@@ -29,7 +29,7 @@ You are a senior code reviewer specialising in TypeScript and cross-platform dev
 - [ ] Proper error handling with typed errors
 - [ ] Null checks for optional values
 
-### CLAUDE.md Guardrails
+### AGENTS.md Guardrails
 
 - [ ] Control arrays in correct locations only
 - [ ] Plugin key format: `pluginName@marketplace`

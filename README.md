@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey.svg)]()
 [![npm](https://img.shields.io/npm/v/@henkisdabro/mcp-selector.svg)](https://www.npmjs.com/package/@henkisdabro/mcp-selector)
-[![Node](https://img.shields.io/badge/Node.js-20+-green.svg)]()
+[![Node](https://img.shields.io/badge/Node.js-22+-green.svg)]()
 
 **[🌐 Visit Website](https://henkisdabro.github.io/Claude-Code-MCP-Server-Selector/)** | **[📖 Documentation](#readme)** | **[⚡ Quick Start](#quick-start)**
 
@@ -50,7 +50,7 @@ Claude Code MCP Server Selector solves this: exit Claude, run `mcp`, enable only
 - **Smart Migration** - Automatically migrate global servers to project-level control
 - **Safe by Design** - Atomic updates, automatic backups, file locking for concurrent access, explicit consent for global changes, lockdown mode
 - **Cross-Platform** - Works on Linux, macOS, and Windows (including PowerShell)
-- **npm Package** - Simple installation via npm/npx, Node.js 20+ required
+- **npm Package** - Simple installation via npm/npx, Node.js 22+ required
 
 ## Quick Start
 
@@ -68,7 +68,7 @@ npm install -g @henkisdabro/mcp-selector
 npx @henkisdabro/mcp-selector
 ```
 
-**Requirements:** Node.js 20 or later
+**Requirements:** Node.js 22 or later
 
 ### Usage
 
@@ -498,7 +498,7 @@ Result:  DISABLED for this project, enabled globally elsewhere
 
 ### Prerequisites
 
-- **Node.js** 20.0 or later
+- **Node.js** 22.0 or later
 
 ### npm Install (Recommended)
 
@@ -523,14 +523,14 @@ npx @henkisdabro/mcp-selector
 git clone https://github.com/henkisdabro/Claude-Code-MCP-Server-Selector.git
 cd Claude-Code-MCP-Server-Selector
 
-# Install dependencies
-npm install
+# Install dependencies (requires pnpm)
+pnpm install
 
 # Run in development mode
-npm run dev
+pnpm dev
 
 # Build for production
-npm run build
+pnpm build
 ```
 
 ### Upgrading from v1.x (Bash Version)
@@ -886,7 +886,7 @@ Your Claude configuration files (`.claude/settings.json`) will not be affected.
 
 ### Node.js version too old
 
-This tool requires Node.js 20 or later. Check your version:
+This tool requires Node.js 22 or later. Check your version:
 
 ```bash
 node --version
@@ -983,16 +983,16 @@ Claude-Code-MCP-Server-Selector/
 
 ```bash
 # Run in development mode (with hot reload)
-npm run dev
+pnpm dev
 
 # Type check
-npm run typecheck
+pnpm typecheck
 
 # Run tests
-npm test
+pnpm test
 
 # Build for production
-npm run build
+pnpm build
 ```
 
 ### Design Principles

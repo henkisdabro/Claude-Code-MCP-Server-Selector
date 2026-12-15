@@ -1,4 +1,5 @@
 {
+  "$schema": "https://json.schemastore.org/package",
   "name": "@henkisdabro/mcp-selector",
   "version": "2.5.1",
   "description": "MCP Server Selector TUI for Claude Code",
@@ -14,7 +15,7 @@
   "scripts": {
     "dev": "tsx src/cli/index.ts",
     "build": "esbuild src/cli/index.ts --bundle --platform=node --target=node24 --outfile=dist/cli.js --format=esm --external:ink --external:react --external:react-devtools-core --external:yoga-wasm-web --external:yoga-layout-prebuilt --external:@inkjs/ui --external:ink-spinner --external:zustand --external:chalk --external:supports-color --external:commander --external:fuse.js --external:proper-lockfile",
-    "build:prod": "pnpm run build -- --minify",
+    "build:prod": "pnpm run build --minify",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",

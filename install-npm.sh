@@ -9,7 +9,7 @@
 #   curl -fsSL ... | MCP_INSTALL_NONINTERACTIVE=1 bash
 #
 # This script:
-#   1. Checks for Node.js 20+ and npm
+#   1. Checks for Node.js 22+ and npm
 #   2. Detects and removes old bash-based mcp installations
 #   3. Cleans up old temporary state files
 #   4. Installs the npm package globally

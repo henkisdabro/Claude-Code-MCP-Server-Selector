@@ -6,9 +6,9 @@ allowed-tools:
   - Edit
   - Glob
   - Grep
-  - Bash(npm run build)
-  - Bash(npm test)
-  - Bash(npm install:*)
+  - Bash(pnpm build)
+  - Bash(pnpm test)
+  - Bash(pnpm install:*)
   - Bash(node:*)
   - Bash(echo:*)
   - AskUserQuestion
@@ -29,23 +29,23 @@ These are ALL locations where version numbers appear. Every bump MUST update all
 
 ### Primary Sources
 
-| File | Line | Pattern | Example |
-|------|------|---------|---------|
-| `package.json` | 3 | `"version": "X.Y.Z"` | `"version": "2.1.0"` |
-| `src/cli/index.ts` | 18 | `const VERSION = 'X.Y.Z';` | `const VERSION = '2.1.0';` |
+| File | Pattern | Example |
+|------|---------|---------|
+| `package.json` | `"version": "X.Y.Z"` | `"version": "2.1.0"` |
+| `src/cli/index.ts` | `const VERSION = 'X.Y.Z';` | `const VERSION = '2.1.0';` |
 
 ### Documentation
 
-| File | Line | Pattern | Example |
-|------|------|---------|---------|
-| `README.md` | 12 | `> **vX.Y.Z**:` | `> **v2.1.0**:` |
-| `docs/index.html` | 45 | `"softwareVersion": "X.Y.Z"` | `"softwareVersion": "2.1.0"` |
+| File | Pattern | Example |
+|------|---------|---------|
+| `README.md` | `> **vX.Y.Z**:` | `> **v2.1.0**:` |
+| `docs/index.html` | `"softwareVersion": "X.Y.Z"` | `"softwareVersion": "2.1.0"` |
 
 ### Auto-generated (DO NOT edit manually)
 
 | File | Notes |
 |------|-------|
-| `package-lock.json` | Updated by `npm install --package-lock-only` |
+| `pnpm-lock.yaml` | Written by `pnpm install`; does not record the package's own version, so a bump leaves it unchanged |
 
 ## Procedure
 
@@ -69,36 +69,38 @@ node -p "require('./package.json').version"
 
 ### Step 3: Update All Locations (IN ORDER)
 
-1. **package.json** (line 3):
+1. **package.json**:
    ```json
    "version": "NEW_VERSION",
    ```
 
-2. **src/cli/index.ts** (line 18):
+2. **src/cli/index.ts**:
    ```typescript
    const VERSION = 'NEW_VERSION';
    ```
 
-3. **README.md** (line 12):
+3. **README.md**:
    ```markdown
    > **vNEW_VERSION**: [brief description of changes]
    ```
 
-4. **docs/index.html** (line 45):
+4. **docs/index.html**:
    ```json
    "softwareVersion": "NEW_VERSION",
    ```
 
-### Step 4: Update Lock File
+### Step 4: Check Lock File
+
+Fails if the lock file is out of step with `package.json`:
 
 ```bash
-npm install --package-lock-only
+pnpm install --frozen-lockfile
 ```
 
 ### Step 5: Build
 
 ```bash
-npm run build
+pnpm build
 ```
 
 ### Step 6: Verify
@@ -109,7 +111,7 @@ echo "package.json: $(node -p "require('./package.json').version")"
 echo "CLI binary:   $(node dist/cli.js --version)"
 
 # Tests should pass
-npm test
+pnpm test
 ```
 
 ## Verification Checklist
@@ -120,8 +122,8 @@ Before completing, verify ALL match the new version:
 - [ ] `src/cli/index.ts` VERSION constant
 - [ ] `README.md` version banner
 - [ ] `docs/index.html` softwareVersion
-- [ ] `npm run build` succeeds
-- [ ] `npm test` passes
+- [ ] `pnpm build` succeeds
+- [ ] `pnpm test` passes
 - [ ] `node dist/cli.js --version` outputs correct version
 
 ## Semantic Versioning Reference
@@ -139,7 +141,7 @@ Examples:
 
 ## Notes
 
-- Never edit `package-lock.json` manually
+- Never edit `pnpm-lock.yaml` manually
 - The README version banner should include a brief changelog note
 - Always run build and tests after version bump
 - This skill does NOT commit changes - use `/release` for full workflow
