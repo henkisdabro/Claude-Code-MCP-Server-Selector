@@ -523,14 +523,14 @@ npx @henkisdabro/mcp-selector
 git clone https://github.com/henkisdabro/Claude-Code-MCP-Server-Selector.git
 cd Claude-Code-MCP-Server-Selector
 
-# Install dependencies
-npm install
+# Install dependencies (requires pnpm)
+pnpm install
 
 # Run in development mode
-npm run dev
+pnpm dev
 
 # Build for production
-npm run build
+pnpm build
 ```
 
 ### Upgrading from v1.x (Bash Version)
@@ -983,16 +983,16 @@ Claude-Code-MCP-Server-Selector/
 
 ```bash
 # Run in development mode (with hot reload)
-npm run dev
+pnpm dev
 
 # Type check
-npm run typecheck
+pnpm typecheck
 
 # Run tests
-npm test
+pnpm test
 
 # Build for production
-npm run build
+pnpm build
 ```
 
 ### Design Principles
